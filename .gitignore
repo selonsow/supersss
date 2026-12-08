@@ -1,0 +1,17 @@
+# Build artifacts & release binaries
+/dist/
+*.exe
+*.bin
+
+# Runtime data, secrets, staging & logs
+/data/
+/staging/
+*.log
+.env
+.env.*
+
+# OS / IDE metadata
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

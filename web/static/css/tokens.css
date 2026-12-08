@@ -1,0 +1,47 @@
+/* SuperSSS Design Tokens — Vercel (Geist) x Neon · Strict 0px Radius */
+:root {
+  --bg-canvas: #000000;
+  --bg-sidebar: #050505;
+  --bg-surface: #0A0A0A;
+  --bg-elevated: #111111;
+  --bg-hover: #141414;
+  --border-subtle: #1F1F1F;
+  --border-row: #141414;
+  --border-strong: #2E2E2E;
+  --text-primary: #EDEDED;
+  --text-bright: #FFFFFF;
+  --text-secondary: #888888;
+  --text-muted: #555555;
+  --accent-neon: #00E599;
+  --accent-neon-dim: rgba(0, 229, 153, 0.08);
+  --accent-neon-border: rgba(0, 229, 153, 0.36);
+  --cta-bg: #FFFFFF;
+  --cta-fg: #000000;
+  --status-danger: #FF4D4D;
+  --status-danger-dim: rgba(255, 77, 77, 0.10);
+  --radius-none: 0px;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'Cascadia Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+[data-theme="light"] {
+  --bg-canvas: #FFFFFF;
+  --bg-sidebar: #FAFAFA;
+  --bg-surface: #FAFAFA;
+  --bg-elevated: #F4F4F5;
+  --bg-hover: #F2F2F3;
+  --border-subtle: #E5E5E5;
+  --border-row: #F0F0F0;
+  --border-strong: #000000;
+  --text-primary: #111111;
+  --text-bright: #000000;
+  --text-secondary: #666666;
+  --text-muted: #999999;
+  --accent-neon: #00B87A;
+  --accent-neon-dim: rgba(0, 184, 122, 0.09);
+  --accent-neon-border: rgba(0, 184, 122, 0.45);
+  --cta-bg: #000000;
+  --cta-fg: #FFFFFF;
+  --status-danger: #E00000;
+  --status-danger-dim: rgba(224, 0, 0, 0.08);
+}

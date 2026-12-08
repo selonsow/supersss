@@ -1,0 +1,12 @@
+# Ganti drive.example.com dengan domain VPS Anda.
+# Caddy otomatis menerbitkan & memperbarui sertifikat HTTPS Let's Encrypt.
+
+drive.example.com {
+    encode zstd gzip
+
+    reverse_proxy 127.0.0.1:8080 {
+        # Wajib agar SSE (/api/events) & streaming Range 206 mengalir real-time tanpa buffer
+        flush_interval -1
+        header_up X-Forwarded-Proto {scheme}
+    }
+}

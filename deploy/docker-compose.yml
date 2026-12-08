@@ -1,0 +1,31 @@
+services:
+  supersss:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    container_name: supersss
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      SUPERSSS_LISTEN: ":8080"
+      # Bisa 1 mount (/mnt/gdrive) atau multi-mount (Nama=/path,Nama2=/path2)
+      SUPERSSS_ROOTS: "GDrive=/mnt/gdrive"
+      SUPERSSS_DATA_DIR: "/data"
+      SUPERSSS_TEMP_DIR: "/tmp/supersss-staging"
+      SUPERSSS_USER: "admin"
+      # Generate hash via: ./supersss hash-password
+      SUPERSSS_PASS_HASH: "${SUPERSSS_PASS_HASH:-}"
+      SUPERSSS_PASS: "${SUPERSSS_PASS:-changeme}"
+      SUPERSSS_BASE_URL: "${SUPERSSS_BASE_URL:-}"
+      SUPERSSS_MAX_DOWNLOADS: "3"
+      SUPERSSS_CACHE_TTL: "15s"
+      SUPERSSS_CHUNK_MB: "8"
+    volumes:
+      # PENTING: Gunakan :rslave agar mount FUSE (rclone mount) dari host terlihat di container
+      - /mnt/gdrive:/mnt/gdrive:rslave
+      # Contoh mount kedua (opsional):
+      # - /mnt/gdrive2:/mnt/gdrive2:rslave
+      - ./data:/data
+      # Staging disk lokal VPS (jangan taruh di mount Google Drive)
+      - /var/tmp/supersss-staging:/tmp/supersss-staging

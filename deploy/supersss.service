@@ -1,0 +1,25 @@
+[Unit]
+Description=SuperSSS — Web File Manager, Media Streamer & Downloader
+After=network-online.target rclone-gdrive.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=supersss
+Group=supersss
+EnvironmentFile=-/etc/supersss/supersss.env
+ExecStart=/usr/local/bin/supersss \
+  --listen=127.0.0.1:8080 \
+  --root="GDrive=/mnt/gdrive" \
+  --data-dir=/var/lib/supersss \
+  --temp-dir=/var/tmp/supersss-staging
+Restart=on-failure
+RestartSec=5
+LimitNOFILE=65536
+
+# Hardening dasar (tetap mengizinkan akses ke /mnt/gdrive, /var/lib/supersss, /var/tmp/supersss-staging)
+NoNewPrivileges=true
+PrivateTmp=false
+
+[Install]
+WantedBy=multi-user.target
